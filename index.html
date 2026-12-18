@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Рост конверсии с помощью ИИ в 2027 году — СОДА</title>
+  <meta name="description" content="Короткая анкета от команды СОДА: расскажите, как сейчас обрабатываются заявки по вашему ЖК, чтобы мы подготовили предложение по ИИ-помощнику под ваш отдел продаж.">
+  <meta name="theme-color" content="#264646">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=3.0">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-star" viewBox="0 0 24 24">
+    <path d="m12 0 2.2 8.1 6.8-4.7-4.7 6.8 8.1 2.2-8.1 2.2 4.7 6.8-6.8-4.7L12 24l-2.2-8.1L3 20.6l4.7-6.8L0 12l7.7-1.8-4.7-6.8 6.8 4.7Z" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 9h13M10 4l5 5-5 5"/>
+  </symbol>
+</svg>
+
+<!-- Скрытая панель команды СОДА (открывается только по ?admin=1) -->
+<aside class="admin-bar" id="admin-bar" hidden aria-label="Панель команды СОДА">
+  <div class="admin-bar__in">
+    <div class="admin-bar__top">
+      <span class="admin-title">Панель команды СОДА · Персональные ссылки клиентам</span>
+      <span class="admin-status" id="admin-status">Проверка…</span>
+    </div>
+    <div class="admin-controls">
+      <button type="button" class="admin-chip" data-preset="Альянс" data-project="">Альянс</button>
+      <button type="button" class="admin-chip" data-preset="КОМОССТРОЙ" data-project="">КОМОССТРОЙ</button>
+      <button type="button" class="admin-chip" data-preset="ГК МЕТА" data-project="Ясный берег">ГК МЕТА</button>
+      <button type="button" class="admin-chip" data-preset="Талан" data-project="">Талан</button>
+      <input type="text" class="admin-input" id="admin-client" placeholder="Застройщик">
+      <input type="text" class="admin-input" id="admin-project" placeholder="Проект / ЖК (необяз.)">
+      <input type="text" class="admin-input" id="admin-pm" placeholder="Проджект (необяз.)">
+      <button type="button" class="admin-action" id="admin-copy">Скопировать ссылку</button>
+      <button type="button" class="admin-action admin-action--ghost" id="admin-csv">CSV из браузера (<span id="admin-count">0</span>)</button>
+    </div>
+    <div class="admin-url" id="admin-url">Выберите застройщика выше, чтобы сгенерировать именную ссылку</div>
+  </div>
+</aside>
+
+<!-- Шапка -->
+<header class="header">
+  <div class="bar">
+    <a class="logo" href="https://sodaa.ru" target="_blank" rel="noopener" aria-label="СОДА — трафик-агентство">
+      <img src="assets/logo-dark.svg" alt="СОДА" width="196" height="22">
+    </a>
+    <a class="btn btn-green header-site" href="https://sodaa.ru" target="_blank" rel="noopener">
+      <span>На сайт СОДА</span>
+      <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+    </a>
+  </div>
+</header>
+
+<main>
+  <!-- Компактный заголовок и подзаголовок -->
+  <section class="section hero" id="intro">
+    <div class="panel">
+      <div class="hero-copy">
+        <h1>В новом году делаем упор на рост конверсии <span>с помощью ИИ</span></h1>
+        <p class="lead">Хотим предложить вам решение на базе ИИ для вашего отдела продаж — ответьте на несколько коротких вопросов (2–3 минуты), чтобы мы подготовили решение под ваши задачи.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Анкета из 4 шагов -->
+  <section class="section survey-section" id="survey">
+    <div class="panel survey-card" id="survey-card">
+      <div class="survey-shell">
+
+        <div id="progress">
+          <div class="progress-head">
+            <span class="step-label" id="step-name">О компании</span>
+            <span class="step-count" id="step-count">Шаг 1 из 4</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="Прогресс заполнения" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" id="progress-track">
+            <div class="progress-value" id="progress-value"></div>
+          </div>
+        </div>
+
+        <form id="survey-form" novalidate>
+
+          <!-- ШАГ 1: О компании -->
+          <section class="step" data-step="0" aria-labelledby="step-title-0">
+            <div class="step-heading">
+              <h2 id="step-title-0" tabindex="-1">О вас и отделе продаж</h2>
+              <p>Ответьте в целом по компании: если обработка заявок общая для всех ЖК, отдельные ответы по каждому проекту не нужны</p>
+            </div>
+            <div class="form-grid">
+              <div class="question" data-field="developer">
+                <label class="question-title" for="developer">Застройщик<span class="required">*</span></label>
+                <input class="text-input ym-disable-keys" id="developer" name="developer" type="text" autocomplete="organization" required>
+                <div class="field-error" role="alert">Пожалуйста, укажите застройщика</div>
+              </div>
+              <div class="question">
+                <label class="question-title" for="project">Проект / ЖК <span class="optional">(необязательно)</span></label>
+                <input class="text-input" id="project" name="project" type="text" placeholder="Если хотите сфокусировать предложение на конкретных ЖК">
+              </div>
+              <div class="question wide" data-field="contact_name">
+                <label class="question-title" for="contact_name">Имя контактного лица<span class="required">*</span></label>
+                <input class="text-input ym-disable-keys" id="contact_name" name="contact_name" type="text" autocomplete="name" placeholder="Как к вам обращаться" required>
+                <div class="field-error" role="alert">Пожалуйста, укажите имя</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ШАГ 2: Текущий статус по ИИ -->
+          <section class="step" data-step="1" aria-labelledby="step-title-1" hidden>
+            <div class="step-heading">
+              <h2 id="step-title-1" tabindex="-1">Ваш опыт с ИИ и ботами</h2>
+              <p>Важно понять, что уже работает в отделе продаж, что только тестируется и какой опыт оказался неудачным</p>
+            </div>
+
+            <fieldset class="question" data-field="ai_status">
+              <legend class="question-title">Используете ли вы сейчас ИИ-инструменты или автоматизированных ботов в работе с заявками и покупателями?<span class="required">*</span></legend>
+              <div class="choices choices--stack">
+                <label class="choice choice--radio">
+                  <input type="radio" name="ai_status" value="Используем регулярно" required>
+                  <span>Да, используем регулярно</span>
+                </label>
+                <label class="choice choice--radio">
+                  <input type="radio" name="ai_status" value="Тестируем / есть пилот">
+                  <span>Тестируем — есть пилот на части обращений или процессов</span>
+                </label>
+                <label class="choice choice--radio">
+                  <input type="radio" name="ai_status" value="Пробовали раньше, но сейчас не используем">
+                  <span>Пробовали раньше, но сейчас не используем</span>
+                </label>
+                <label class="choice choice--radio">
+                  <input type="radio" name="ai_status" value="Пока не используем, но присматриваемся">
+                  <span>Пока не используем, но присматриваемся</span>
+                </label>
+                <label class="choice choice--radio">
+                  <input type="radio" name="ai_status" value="Пока не используем и не рассматривали">
+                  <span>Пока не используем и не рассматривали</span>
+                </label>
+              </div>
+              <div class="field-error" role="alert">Пожалуйста, выберите один из вариантов</div>
+            </fieldset>
+
+            <!-- Уточнение для регулярного использования, пилота и прошлого опыта -->
+            <div class="followup-box" id="ai-followup-used" hidden>
+              <fieldset class="question" style="margin-bottom:16px" data-group-required="ai_used_where">
+                <legend class="question-title" id="ai-used-legend">Что именно используете?<span class="required">*</span></legend>
+                <p class="question-hint">Можно выбрать несколько вариантов</p>
+                <div class="choices choices--stack">
+                  <label class="choice"><input type="checkbox" name="ai_used_where" value="Сценарный чат-бот на сайте, в мессенджерах или Авито"><span>Сценарный чат-бот на сайте, в мессенджерах или Авито — с кнопками и заранее заданными ответами</span></label>
+                  <label class="choice"><input type="checkbox" name="ai_used_where" value="ИИ-ассистент для диалогов с покупателями"><span>ИИ-ассистент, который ведёт диалог и отвечает на вопросы покупателей</span></label>
+                  <label class="choice"><input type="checkbox" name="ai_used_where" value="ИИ-проверка и анализ звонков менеджеров"><span>ИИ-проверка и анализ звонков менеджеров</span></label>
+                  <label class="choice"><input type="checkbox" name="ai_used_where" value="Голосовой робот для звонков"><span>Голосовой робот для звонков</span></label>
+                  <label class="choice"><input type="checkbox" name="ai_used_where" value="Другой инструмент" id="ai-used-other-check"><span>Другой инструмент</span></label>
+                </div>
+                <div class="other-field" id="ai-used-other-wrap" hidden>
+                  <input class="text-input" id="ai_used_other" name="ai_used_other" type="text" placeholder="Напишите, какой именно инструмент">
+                  <div class="field-error" role="alert">Пожалуйста, уточните свой вариант</div>
+                </div>
+                <div class="field-error" role="alert">Выберите хотя бы один вариант</div>
+              </fieldset>
+              <div class="question">
+                <label class="question-title" for="ai_tool" id="ai-tool-label">Название сервиса или решения <span class="optional">(если известно)</span></label>
+                <input class="text-input" id="ai_tool" name="ai_tool" type="text" placeholder="Например: используемый сервис или собственная разработка">
+              </div>
+              <div class="question">
+                <label class="question-title" for="ai_comment_used" id="ai-used-comment-label">Коротко: какой результат получили — что нравится или чего не хватает?<span class="required">*</span></label>
+                <input class="text-input" id="ai_comment_used" name="ai_comment_used" type="text" placeholder="Достаточно одного-двух предложений">
+                <div class="field-error" role="alert">Пожалуйста, коротко опишите результат или причину отказа</div>
+              </div>
+            </div>
+
+            <!-- Уточнение для тех, кто пока не использует -->
+            <div class="followup-box" id="ai-followup-not-used" hidden>
+              <fieldset class="question" style="margin-bottom:16px">
+                <legend class="question-title">Что сейчас больше всего останавливает или вызывает сомнения?</legend>
+                <p class="question-hint">Можно отметить подходящие пункты или пропустить</p>
+                <div class="choices choices--stack">
+                  <label class="choice"><input type="checkbox" name="ai_doubts" value="Боимся шаблонного общения, которое отпугнёт покупателей"><span>Боимся шаблонного общения, которое отпугнёт покупателей</span></label>
+                  <label class="choice"><input type="checkbox" name="ai_doubts" value="Опасаемся путаницы в ценах, акциях и условиях покупки"><span>Опасаемся путаницы в ценах, акциях и условиях покупки</span></label>
+                  <label class="choice"><input type="checkbox" name="ai_doubts" value="Непонятно, даст ли это реальный рост продаж"><span>Непонятно, даст ли это реальный рост продаж</span></label>
+                  <label class="choice"><input type="checkbox" name="ai_doubts" value="Внутри команды нет времени заниматься внедрением"><span>Внутри команды нет времени заниматься внедрением</span></label>
+                  <label class="choice"><input type="checkbox" name="ai_doubts" value="Пока просто не доходили руки"><span>Пока просто не доходили руки</span></label>
+                </div>
+              </fieldset>
+              <div class="question">
+                <label class="question-title" for="ai_comment_not_used">Или поделитесь своими мыслями</label>
+                <input class="text-input" id="ai_comment_not_used" name="ai_comment_not_used" type="text" placeholder="Необязательно">
+              </div>
+            </div>
+          </section>
+
+          <!-- ШАГ 3: Обработка заявок сейчас -->
+          <section class="step" data-step="2" aria-labelledby="step-title-2" hidden>
+            <div class="step-heading">
+              <h2 id="step-title-2" tabindex="-1">Как сейчас обрабатываются обращения</h2>
+              <p>Эти вопросы помогут понять, на каком участке отдела продаж ИИ и аналитика дадут максимальную пользу</p>
+            </div>
+
+            <!-- Вопрос про 21:30 / выходные -->
+            <fieldset class="question" data-field="afterhours">
+              <legend class="question-title">Что происходит с заявкой с сайта, квиза или лид-формы, если клиент оставил её в 21:30 или в выходной?<span class="required">*</span></legend>
+              <div class="choices choices--stack">
+                <label class="choice choice--radio">
+                  <input type="radio" name="afterhours" value="Ждёт утра или рабочего дня — тогда звонит менеджер или КЦ" required>
+                  <span>Ждёт утра или рабочего дня — тогда звонит менеджер или колл-центр</span>
+                </label>
+                <label class="choice choice--radio">
+                  <input type="radio" name="afterhours" value="Сразу уходит автоответ / каталог, а звонок — в рабочее время">
+                  <span>Сразу уходит автоответ или PDF-каталог, а звонок — уже в рабочее время</span>
+                </label>
+                <label class="choice choice--radio">
+                  <input type="radio" name="afterhours" value="Дежурный менеджер / КЦ связывается за 15–30 минут">
+                  <span>Дежурный менеджер или колл-центр связывается в течение 15–30 минут</span>
+                </label>
+                <label class="choice choice--radio">
+                  <input type="radio" name="afterhours" value="Сразу подключается бот и собирает детали для менеджера">
+                  <span>Сразу подключается бот, отвечает на вопросы и собирает детали</span>
+                </label>
+                <label class="choice choice--radio">
+                  <input type="radio" name="afterhours" value="По-разному — зависит от канала и проекта">
+                  <span>По-разному — зависит от канала и проекта</span>
+                </label>
+              </div>
+              <div class="other-field" id="afterhours-other-wrap" hidden>
+                <label class="question-title" for="afterhours_other">Коротко уточните, от чего зависит обработка<span class="required">*</span></label>
+                <input class="text-input" id="afterhours_other" name="afterhours_other" type="text" placeholder="Например: на сайте ждёт утра, в Авито отвечает дежурный менеджер">
+                <div class="field-error" role="alert">Пожалуйста, уточните, как обрабатываются заявки в разных случаях</div>
+              </div>
+              <div class="field-error" role="alert">Выберите один из вариантов</div>
+            </fieldset>
+
+            <!-- Вопрос про потери обращений -->
+            <fieldset class="question" data-group-required="leaks" data-max="3">
+              <legend class="question-title">На каких участках сейчас теряется больше всего рекламных обращений?<span class="required">*</span></legend>
+              <p class="question-hint">Выберите до трёх основных вариантов. Если данных нет, честно отметьте это ниже</p>
+              <div class="choices choices--stack">
+                <label class="choice">
+                  <input type="checkbox" name="leaks" value="Недозвоны — оставили заявку, но не берут трубку">
+                  <span>Недозвоны — человек оставил заявку, но не берёт трубку с незнакомого номера</span>
+                </label>
+                <label class="choice">
+                  <input type="checkbox" name="leaks" value="Заявки с квизов и каталогов — не готовы сразу говорить по телефону">
+                  <span>Заявки с квизов и каталогов — скачали планировки, но пока не готовы общаться голосом</span>
+                </label>
+                <label class="choice">
+                  <input type="checkbox" name="leaks" value="Ожидание ответа вечером, в выходные или в часы пик">
+                  <span>Долгое ожидание первого ответа вечером, в выходные или в часы пик</span>
+                </label>
+                <label class="choice">
+                  <input type="checkbox" name="leaks" value="Долгий цикл выбора — не хватает рук регулярно догревать">
+                  <span>Долгий выбор квартиры — покупают не сразу, а на регулярный догрев не хватает рук</span>
+                </label>
+                <label class="choice">
+                  <input type="checkbox" name="leaks" value="Чаты в Авито, ВК и мессенджерах — долгие ответы или обрыв без телефона">
+                  <span>Переписки в Авито, ВК и мессенджерах — долго отвечаем или диалог обрывается без телефона</span>
+                </label>
+                <label class="choice">
+                  <input type="checkbox" name="leaks" value="После первого разговора — целевой клиент не доходит до встречи">
+                  <span>После первого контакта — клиент целевой, но не доходит до встречи или показа</span>
+                </label>
+                <label class="choice">
+                  <input type="checkbox" name="leaks" value="Выраженных потерь не видим" data-exclusive="true">
+                  <span>Выраженных потерь не видим</span>
+                </label>
+                <label class="choice">
+                  <input type="checkbox" name="leaks" value="Не знаю / не отслеживаем" data-exclusive="true">
+                  <span>Не знаю / не отслеживаем</span>
+                </label>
+              </div>
+              <div class="other-field">
+                <input class="text-input" id="leaks_other" name="leaks_other" type="text" placeholder="Или напишите свой вариант (необязательно)">
+              </div>
+              <div class="field-error" id="leaks-error" role="alert">Отметьте хотя бы один участок или напишите свой вариант</div>
+            </fieldset>
+
+            <div class="question" id="leak-primary-wrap" hidden>
+              <label class="question-title" for="leak_primary">Какой из выбранных участков самый проблемный?<span class="required">*</span></label>
+              <select class="text-input" id="leak_primary" name="leak_primary"></select>
+              <div class="field-error" role="alert">Выберите главный участок</div>
+            </div>
+
+            <!-- Вопрос про каналы (+ Другое) -->
+            <fieldset class="question" data-group-required="channels" data-max="2">
+              <legend class="question-title">Через какие каналы покупатели охотнее всего идут на контакт (помимо звонка)?<span class="required">*</span></legend>
+              <p class="question-hint">Выберите основной канал и при необходимости ещё один. «Почти только звонки» можно выбрать отдельно</p>
+              <div class="choices">
+                <label class="choice"><input type="checkbox" name="channels" value="Telegram"><span>Telegram</span></label>
+                <label class="choice"><input type="checkbox" name="channels" value="WhatsApp"><span>WhatsApp</span></label>
+                <label class="choice"><input type="checkbox" name="channels" value="MAX"><span>MAX</span></label>
+                <label class="choice"><input type="checkbox" name="channels" value="Чат Авито"><span>Чат Авито</span></label>
+                <label class="choice"><input type="checkbox" name="channels" value="Сообщения ВКонтакте"><span>Сообщения ВКонтакте</span></label>
+                <label class="choice"><input type="checkbox" name="channels" value="SMS"><span>SMS</span></label>
+                <label class="choice"><input type="checkbox" name="channels" value="Почти только звонки" data-exclusive="true"><span>Почти только звонки</span></label>
+                <label class="choice"><input type="checkbox" name="channels" value="Другое" id="channel-other-check"><span>Другое</span></label>
+              </div>
+              <div class="other-field" id="channel-other-wrap" hidden>
+                <input class="text-input" id="channels_other" name="channels_other" type="text" placeholder="Укажите канал связи">
+                <div class="field-error" role="alert">Пожалуйста, уточните канал в поле «Другое»</div>
+              </div>
+              <div class="field-error" id="channels-error" role="alert">Выберите хотя бы один канал</div>
+            </fieldset>
+
+            <div class="question" id="channel-primary-wrap" hidden>
+              <label class="question-title" for="channel_primary">Какой канал для покупателей основной?<span class="required">*</span></label>
+              <select class="text-input" id="channel_primary" name="channel_primary"></select>
+              <div class="field-error" role="alert">Выберите основной канал</div>
+            </div>
+          </section>
+
+          <!-- ШАГ 4: Следующий шаг -->
+          <section class="step" data-step="3" aria-labelledby="step-title-3" hidden>
+            <div class="step-heading">
+              <h2 id="step-title-3" tabindex="-1">Следующий шаг</h2>
+              <p>По вашим ответам мы подготовим предложение, как точечно поднять конверсию заявок и улучшить аналитику отдела продаж</p>
+            </div>
+
+            <fieldset class="question" data-field="discuss_pilot">
+              <legend class="question-title">Хотите обсудить пилотное решение по ИИ и аналитике обращений для вашего отдела продаж?<span class="required">*</span></legend>
+              <div class="choices choices--stack">
+                <label class="choice choice--radio">
+                  <input type="radio" name="discuss_pilot" value="Да, давайте обсудим" required>
+                  <span>Да, давайте обсудим</span>
+                </label>
+                <label class="choice choice--radio">
+                  <input type="radio" name="discuss_pilot" value="Пока не актуально">
+                  <span>Пока не актуально</span>
+                </label>
+              </div>
+              <div class="field-error" role="alert">Пожалуйста, выберите вариант</div>
+            </fieldset>
+
+            <div class="question">
+              <label class="question-title" for="final_note">Комментарий или удобный контакт для связи (Telegram / телефон)</label>
+              <textarea class="text-input ym-disable-keys" id="final_note" name="final_note" placeholder="Необязательно — если мы уже на связи с вами в рабочем чате, контакт можно не дублировать"></textarea>
+            </div>
+          </section>
+
+          <!-- Кнопки навигации -->
+          <div class="form-nav" id="form-nav">
+            <button class="btn btn-quiet btn-back" type="button" id="back" hidden>
+              <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+              <span>Назад</span>
+            </button>
+            <button class="btn btn-green btn-next" type="submit" id="next">
+              <span>Далее</span>
+              <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+              <span class="spinner" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="submit-error" id="submit-error" role="alert">
+            Не удалось отправить ответы.<br>Проверьте подключение к интернету и попробуйте ещё раз.
+          </div>
+        </form>
+
+        <!-- Финальный экран благодарности -->
+        <div class="success" id="success" aria-live="polite" hidden>
+          <img class="success-logo" src="assets/logo-light.svg" alt="СОДА" width="216" height="26">
+          <div class="success-icon"><svg aria-hidden="true"><use href="#i-star"/></svg></div>
+          <h2 tabindex="-1" id="success-title">Спасибо! Ваши ответы у нас</h2>
+          <p>Мы разберём их вместе с командой вашего проекта и вернёмся с конкретным предложением, как с помощью ИИ и аналитики повысить конверсию заявок в новом году.</p>
+          <div class="signature">Команда трафик-агентства СОДА</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>© Трафик-агентство СОДА · Направление Недвижимость</span>
+  <a href="https://sodaa.ru" target="_blank" rel="noopener">sodaa.ru</a>
+</footer>
+
+<div class="demo" id="demo">
+  <button type="button" aria-label="Скрыть">×</button>
+  <b>Демо-режим.</b> Ответы сохраняются локально в браузере. Подключите адрес приёма в <code>CONFIG.endpoint</code> в <code>app.js</code>.
+</div>
+
+<script src="app.js?v=3.0"></script>
+</body>
+</html>
