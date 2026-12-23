@@ -379,6 +379,7 @@ const CONFIG = {
       channels: getCheckedValues('channels'),
       channels_other: channelOtherCheck.checked ? channelsOtherInput.value.trim() : '',
       channel_primary: getPrimaryValue('channels'),
+      sales_pain: document.getElementById('sales_pain').value.trim(),
 
       discuss_pilot: getRadioValue('discuss_pilot'),
       final_note: document.getElementById('final_note').value.trim(),
@@ -487,7 +488,7 @@ const CONFIG = {
         'submitted_at', 'developer', 'project', 'contact_name',
         'ai_status', 'ai_details', 'ai_used_other', 'ai_tool', 'ai_comment',
         'afterhours', 'afterhours_other', 'leaks', 'leaks_other', 'leak_primary',
-        'channels', 'channels_other', 'channel_primary', 'discuss_pilot', 'final_note'
+        'channels', 'channels_other', 'channel_primary', 'sales_pain', 'discuss_pilot', 'final_note'
       ];
       const rows = [cols.join(';')];
       list.forEach(item => {

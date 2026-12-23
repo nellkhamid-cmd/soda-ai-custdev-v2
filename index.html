@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3.0">
+  <link rel="stylesheet" href="styles.css?v=3.1">
 </head>
 <body>
 
@@ -64,8 +64,8 @@
   <section class="section hero" id="intro">
     <div class="panel">
       <div class="hero-copy">
-        <h1>В новом году делаем упор на рост конверсии <span>с помощью ИИ</span></h1>
-        <p class="lead">Хотим предложить вам решение на базе ИИ для вашего отдела продаж — ответьте на несколько коротких вопросов (2–3 минуты), чтобы мы подготовили решение под ваши задачи.</p>
+        <h1>В новом году делаем упор на рост конверсии в сделки</h1>
+        <p class="lead">Разберём, какие ИИ-инструменты помогут повысить конверсию ваших лидов во встречи и сделки. Ответьте на несколько коротких вопросов (2–3 минуты), чтобы мы поняли ваш текущий процесс и подготовили конкретный сценарий для отдела продаж.</p>
       </div>
     </div>
   </section>
@@ -264,6 +264,10 @@
                   <span>После первого контакта — клиент целевой, но не доходит до встречи или показа</span>
                 </label>
                 <label class="choice">
+                  <input type="checkbox" name="leaks" value="Несоответствие ожиданий — неактуальная информация при первых касаниях">
+                  <span>Несоответствие ожиданий — при первых касаниях клиент получил неактуальную информацию (стоимость, платёж, оффер) и ушёл в отказ</span>
+                </label>
+                <label class="choice">
                   <input type="checkbox" name="leaks" value="Выраженных потерь не видим" data-exclusive="true">
                   <span>Выраженных потерь не видим</span>
                 </label>
@@ -309,6 +313,13 @@
               <label class="question-title" for="channel_primary">Какой канал для покупателей основной?<span class="required">*</span></label>
               <select class="text-input" id="channel_primary" name="channel_primary"></select>
               <div class="field-error" role="alert">Выберите основной канал</div>
+            </div>
+
+            <div class="question" data-field="sales_pain">
+              <label class="question-title" for="sales_pain">Какая ваша главная боль при работе с отделом продаж?<span class="required">*</span></label>
+              <p class="question-hint">Напишите своими словами — можно коротко, в одном-двух предложениях</p>
+              <textarea class="text-input" id="sales_pain" name="sales_pain" placeholder="Например: не видим, на каком этапе и почему теряем клиентов" required></textarea>
+              <div class="field-error" role="alert">Пожалуйста, коротко опишите главную боль</div>
             </div>
           </section>
 
@@ -382,6 +393,6 @@
   <b>Демо-режим.</b> Ответы сохраняются локально в браузере. Подключите адрес приёма в <code>CONFIG.endpoint</code> в <code>app.js</code>.
 </div>
 
-<script src="app.js?v=3.0"></script>
+<script src="app.js?v=3.1"></script>
 </body>
 </html>
