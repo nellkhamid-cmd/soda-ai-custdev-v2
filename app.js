@@ -15,7 +15,7 @@ const CONFIG = {
 
   const form = document.getElementById('survey-form');
   const steps = [...form.querySelectorAll('.step')];
-  const stepNames = ['О компании', 'Опыт с ИИ', 'Обработка заявок', 'Следующий шаг'];
+  const stepNames = ['О компании', 'Опыт с ИИ', 'Обработка заявок', 'Каналы и менеджеры', 'Следующий шаг'];
   const totalSteps = steps.length;
   const nextBtn = document.getElementById('next');
   const backBtn = document.getElementById('back');
@@ -379,7 +379,7 @@ const CONFIG = {
       channels: getCheckedValues('channels'),
       channels_other: channelOtherCheck.checked ? channelsOtherInput.value.trim() : '',
       channel_primary: getPrimaryValue('channels'),
-      sales_pain: document.getElementById('sales_pain').value.trim(),
+      manager_time: document.getElementById('manager_time').value.trim(),
 
       discuss_pilot: getRadioValue('discuss_pilot'),
       final_note: document.getElementById('final_note').value.trim(),
@@ -488,7 +488,7 @@ const CONFIG = {
         'submitted_at', 'developer', 'project', 'contact_name',
         'ai_status', 'ai_details', 'ai_used_other', 'ai_tool', 'ai_comment',
         'afterhours', 'afterhours_other', 'leaks', 'leaks_other', 'leak_primary',
-        'channels', 'channels_other', 'channel_primary', 'sales_pain', 'discuss_pilot', 'final_note'
+        'channels', 'channels_other', 'channel_primary', 'manager_time', 'discuss_pilot', 'final_note'
       ];
       const rows = [cols.join(';')];
       list.forEach(item => {

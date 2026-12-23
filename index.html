@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3.1">
+  <link rel="stylesheet" href="styles.css?v=3.2">
 </head>
 <body>
 
@@ -65,12 +65,12 @@
     <div class="panel">
       <div class="hero-copy">
         <h1>В новом году делаем упор на рост конверсии в сделки</h1>
-        <p class="lead">Разберём, какие ИИ-инструменты помогут повысить конверсию ваших лидов во встречи и сделки. Ответьте на несколько коротких вопросов (2–3 минуты), чтобы мы поняли ваш текущий процесс и подготовили конкретный сценарий для отдела продаж.</p>
+        <p class="lead">Разберём, какие ИИ-инструменты помогут повысить конверсию ваших лидов во встречи и сделки. Ответьте на несколько коротких вопросов (2–3 минуты), чтобы мы подобрали наиболее эффективные инструменты.</p>
       </div>
     </div>
   </section>
 
-  <!-- Анкета из 4 шагов -->
+  <!-- Анкета из 5 шагов -->
   <section class="section survey-section" id="survey">
     <div class="panel survey-card" id="survey-card">
       <div class="survey-shell">
@@ -78,9 +78,9 @@
         <div id="progress">
           <div class="progress-head">
             <span class="step-label" id="step-name">О компании</span>
-            <span class="step-count" id="step-count">Шаг 1 из 4</span>
+            <span class="step-count" id="step-count">Шаг 1 из 5</span>
           </div>
-          <div class="progress-track" role="progressbar" aria-label="Прогресс заполнения" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" id="progress-track">
+          <div class="progress-track" role="progressbar" aria-label="Прогресс заполнения" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" id="progress-track">
             <div class="progress-value" id="progress-value"></div>
           </div>
         </div>
@@ -288,6 +288,15 @@
               <div class="field-error" role="alert">Выберите главный участок</div>
             </div>
 
+          </section>
+
+          <!-- ШАГ 4: Каналы и работа менеджеров -->
+          <section class="step" data-step="3" aria-labelledby="step-title-3" hidden>
+            <div class="step-heading">
+              <h2 id="step-title-3" tabindex="-1">Каналы и работа менеджеров</h2>
+              <p>Эти ответы помогут подобрать инструменты под реальную нагрузку отдела продаж</p>
+            </div>
+
             <!-- Вопрос про каналы (+ Другое) -->
             <fieldset class="question" data-group-required="channels" data-max="2">
               <legend class="question-title">Через какие каналы покупатели охотнее всего идут на контакт (помимо звонка)?<span class="required">*</span></legend>
@@ -315,18 +324,18 @@
               <div class="field-error" role="alert">Выберите основной канал</div>
             </div>
 
-            <div class="question" data-field="sales_pain">
-              <label class="question-title" for="sales_pain">Какая ваша главная боль при работе с отделом продаж?<span class="required">*</span></label>
+            <div class="question" data-field="manager_time">
+              <label class="question-title" for="manager_time">На что у менеджеров уходит больше всего времени?<span class="required">*</span></label>
               <p class="question-hint">Напишите своими словами — можно коротко, в одном-двух предложениях</p>
-              <textarea class="text-input" id="sales_pain" name="sales_pain" placeholder="Например: не видим, на каком этапе и почему теряем клиентов" required></textarea>
-              <div class="field-error" role="alert">Пожалуйста, коротко опишите главную боль</div>
+              <textarea class="text-input" id="manager_time" name="manager_time" placeholder="Например: на повторные звонки и ручное занесение данных в CRM" required></textarea>
+              <div class="field-error" role="alert">Пожалуйста, укажите, на что у менеджеров уходит больше всего времени</div>
             </div>
           </section>
 
-          <!-- ШАГ 4: Следующий шаг -->
-          <section class="step" data-step="3" aria-labelledby="step-title-3" hidden>
+          <!-- ШАГ 5: Следующий шаг -->
+          <section class="step" data-step="4" aria-labelledby="step-title-4" hidden>
             <div class="step-heading">
-              <h2 id="step-title-3" tabindex="-1">Следующий шаг</h2>
+              <h2 id="step-title-4" tabindex="-1">Следующий шаг</h2>
               <p>По вашим ответам мы подготовим предложение, как точечно поднять конверсию заявок и улучшить аналитику отдела продаж</p>
             </div>
 
@@ -393,6 +402,6 @@
   <b>Демо-режим.</b> Ответы сохраняются локально в браузере. Подключите адрес приёма в <code>CONFIG.endpoint</code> в <code>app.js</code>.
 </div>
 
-<script src="app.js?v=3.1"></script>
+<script src="app.js?v=3.2"></script>
 </body>
 </html>
