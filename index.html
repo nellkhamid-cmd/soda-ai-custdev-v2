@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3.2">
+  <link rel="stylesheet" href="styles.css?v=3.3">
 </head>
 <body>
 
@@ -282,11 +282,11 @@
               <div class="field-error" id="leaks-error" role="alert">Отметьте хотя бы один участок или напишите свой вариант</div>
             </fieldset>
 
-            <div class="question" id="leak-primary-wrap" hidden>
-              <label class="question-title" for="leak_primary">Какой из выбранных участков самый проблемный?<span class="required">*</span></label>
-              <select class="text-input" id="leak_primary" name="leak_primary"></select>
+            <fieldset class="question" id="leak-primary-wrap" hidden>
+              <legend class="question-title">Какой из выбранных участков самый проблемный?<span class="required">*</span></legend>
+              <div class="choices choices--stack" id="leak-primary-options"></div>
               <div class="field-error" role="alert">Выберите главный участок</div>
-            </div>
+            </fieldset>
 
           </section>
 
@@ -318,11 +318,11 @@
               <div class="field-error" id="channels-error" role="alert">Выберите хотя бы один канал</div>
             </fieldset>
 
-            <div class="question" id="channel-primary-wrap" hidden>
-              <label class="question-title" for="channel_primary">Какой канал для покупателей основной?<span class="required">*</span></label>
-              <select class="text-input" id="channel_primary" name="channel_primary"></select>
+            <fieldset class="question" id="channel-primary-wrap" hidden>
+              <legend class="question-title">Какой канал для покупателей основной?<span class="required">*</span></legend>
+              <div class="choices choices--stack" id="channel-primary-options"></div>
               <div class="field-error" role="alert">Выберите основной канал</div>
-            </div>
+            </fieldset>
 
             <div class="question" data-field="manager_time">
               <label class="question-title" for="manager_time">На что у менеджеров уходит больше всего времени?<span class="required">*</span></label>
@@ -402,6 +402,6 @@
   <b>Демо-режим.</b> Ответы сохраняются локально в браузере. Подключите адрес приёма в <code>CONFIG.endpoint</code> в <code>app.js</code>.
 </div>
 
-<script src="app.js?v=3.2"></script>
+<script src="app.js?v=3.3"></script>
 </body>
 </html>

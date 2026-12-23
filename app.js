@@ -30,13 +30,14 @@ const CONFIG = {
   const channelOtherWrap = document.getElementById('channel-other-wrap');
   const channelsOtherInput = document.getElementById('channels_other');
   const leakPrimaryWrap = document.getElementById('leak-primary-wrap');
-  const leakPrimarySelect = document.getElementById('leak_primary');
+  const leakPrimaryOptions = document.getElementById('leak-primary-options');
   const channelPrimaryWrap = document.getElementById('channel-primary-wrap');
-  const channelPrimarySelect = document.getElementById('channel_primary');
+  const channelPrimaryOptions = document.getElementById('channel-primary-options');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let currentStep = 0;
   let submitting = false;
+  let restoredValues = {};
 
   function trackGoal(name, params) {
     try {
@@ -86,13 +87,13 @@ const CONFIG = {
       if (!raw) return;
       const draft = JSON.parse(raw);
       if (!draft || !draft.values) return;
+      restoredValues = draft.values;
       [...form.elements].forEach(el => {
         if (!el.name || !(el.name in draft.values)) return;
         const saved = draft.values[el.name];
         if (el.type === 'checkbox' || el.type === 'radio') {
           el.checked = Array.isArray(saved) && saved.includes(el.value);
         } else {
-          if (el.tagName === 'SELECT') el.dataset.savedValue = typeof saved === 'string' ? saved : '';
           el.value = typeof saved === 'string' ? saved : '';
         }
       });
@@ -202,15 +203,17 @@ const CONFIG = {
     }
   }
 
-  function updatePrimarySelect(name) {
+  function updatePrimaryChoices(name) {
     const isLeaks = name === 'leaks';
+    const primaryName = isLeaks ? 'leak_primary' : 'channel_primary';
     const wrap = isLeaks ? leakPrimaryWrap : channelPrimaryWrap;
-    const select = isLeaks ? leakPrimarySelect : channelPrimarySelect;
+    const optionsContainer = isLeaks ? leakPrimaryOptions : channelPrimaryOptions;
     const otherText = isLeaks
       ? document.getElementById('leaks_other').value.trim()
       : channelsOtherInput.value.trim();
-    const previous = select.value || select.dataset.savedValue || '';
-    delete select.dataset.savedValue;
+    const saved = restoredValues[primaryName];
+    const previous = getRadioValue(primaryName) || (Array.isArray(saved) ? saved[0] : '');
+    delete restoredValues[primaryName];
     const options = getCheckedValues(name).map(value => {
       if (!isLeaks && value === 'Другое' && otherText) return 'Другое: ' + otherText;
       return value;
@@ -218,32 +221,31 @@ const CONFIG = {
 
     if (isLeaks && otherText) options.push('Свой вариант: ' + otherText);
 
-    select.innerHTML = '';
-    const placeholder = document.createElement('option');
-    placeholder.value = '';
-    placeholder.textContent = isLeaks ? 'Выберите главный участок' : 'Выберите основной канал';
-    select.appendChild(placeholder);
+    const needed = options.length > 1;
+    optionsContainer.innerHTML = '';
     options.forEach(value => {
-      const option = document.createElement('option');
-      option.value = value;
-      option.textContent = value;
-      select.appendChild(option);
+      const label = document.createElement('label');
+      label.className = 'choice choice--radio';
+      const input = document.createElement('input');
+      input.type = 'radio';
+      input.name = primaryName;
+      input.value = value;
+      input.required = needed;
+      input.checked = value === previous;
+      const text = document.createElement('span');
+      text.textContent = value;
+      label.append(input, text);
+      optionsContainer.appendChild(label);
     });
 
-    const needed = options.length > 1;
     wrap.hidden = !needed;
-    select.required = needed;
-    if (!needed) {
-      select.value = '';
-      wrap.classList.remove('invalid');
-    } else if (options.includes(previous)) {
-      select.value = previous;
-    }
+    if (!needed) wrap.classList.remove('invalid');
   }
 
   function getPrimaryValue(name) {
-    const select = name === 'leaks' ? leakPrimarySelect : channelPrimarySelect;
-    if (select.value) return select.value;
+    const primaryName = name === 'leaks' ? 'leak_primary' : 'channel_primary';
+    const selected = getRadioValue(primaryName);
+    if (selected) return selected;
     const values = getCheckedValues(name);
     if (values.length === 1) {
       if (name === 'channels' && values[0] === 'Другое' && channelsOtherInput.value.trim()) {
@@ -521,9 +523,9 @@ const CONFIG = {
           input.checked = false;
         });
       }
-      updatePrimarySelect('leaks');
+      updatePrimaryChoices('leaks');
     }
-    if (e.target === channelsOtherInput) updatePrimarySelect('channels');
+    if (e.target === channelsOtherInput) updatePrimaryChoices('channels');
     submitError.classList.remove('show');
     saveDraft();
   });
@@ -546,7 +548,7 @@ const CONFIG = {
     }
     if (e.target.name === 'leaks' || e.target.name === 'channels') {
       if (e.target.name === 'channels') updateChannelOther(false);
-      updatePrimarySelect(e.target.name);
+      updatePrimaryChoices(e.target.name);
     }
     saveDraft();
   });
@@ -631,8 +633,8 @@ const CONFIG = {
   updateAiUsedOther(false);
   updateAfterhoursOther(false);
   updateChannelOther(false);
-  updatePrimarySelect('leaks');
-  updatePrimarySelect('channels');
+  updatePrimaryChoices('leaks');
+  updatePrimaryChoices('channels');
   showStep(currentStep, false);
 
   if (!CONFIG.endpoint && (window.location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname))) {
